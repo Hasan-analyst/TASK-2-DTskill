@@ -1,0 +1,36 @@
+### User Registration API Test
+POST http://127.0.0.1:8000/api/register/
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "email": "test@example.com",
+  "password": "SecurePass123!",
+  "password2": "SecurePass123!"
+}
+
+### User Login API Test
+POST http://127.0.0.1:8000/api/login/
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "SecurePass123!"
+}
+
+### Get User Profile (Protected - Need Token)
+# First login above, copy the access token, and paste it below
+GET http://127.0.0.1:8000/api/profile/
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+### Get Dashboard (Protected - Need Token)
+GET http://127.0.0.1:8000/api/dashboard/
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+### Refresh Access Token
+POST http://127.0.0.1:8000/api/token/refresh/
+Content-Type: application/json
+
+{
+  "refresh": "YOUR_REFRESH_TOKEN_HERE"
+}
